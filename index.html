@@ -344,7 +344,7 @@ body.xplay #dvb{bottom:auto;top:calc(50% - 17px);right:3px;width:34px;height:34p
 .vn .vcrow{margin:0 0 18px;line-height:1.5}.vn .vcrow span{display:block;font-size:12px;color:rgba(232,220,192,.55);margin-bottom:3px}.vn .vcrow b{display:block;font-size:17px;font-weight:700;letter-spacing:.06em;color:#f1e8d2}
 .vn .vcrow a{font-size:11px;line-height:1.6;word-break:break-all;color:rgba(232,220,192,.6);text-decoration:underline}
 .vn .vcn{font-size:17px;font-weight:700;letter-spacing:.08em;line-height:1.5;margin:0 0 12px;color:#f1e8d2}
-.vn .vcl{margin-top:96px;font-size:19px;font-weight:700;letter-spacing:.1em;line-height:1.7;color:#f1e8d2;word-break:keep-all}
+.vn .vcl{margin-top:96px;font-size:19px;font-weight:700;letter-spacing:.1em;line-height:1.7;color:#f1e8d2;word-break:keep-all} .vn .vcl small{display:block;margin-top:10px;font-size:11px;font-weight:400;letter-spacing:.14em;color:rgba(232,220,192,.55)}
 .vn .vcs{position:absolute;right:8px;top:8px;z-index:5;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.4);color:#ddd;border-radius:3px;font-size:11px;padding:3px 8px;cursor:pointer}
 .vn .vs{position:absolute;right:8px;top:8px;z-index:2;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.4);color:#ddd;border-radius:3px;font-size:11px;padding:3px 8px;cursor:pointer}
 .vn .vk{position:absolute;left:10px;top:10px;z-index:2;color:#e8dcc0;font:800 11px/1 'Nanum Myeongjo',serif;letter-spacing:.5px;text-shadow:0 1px 3px #000}
@@ -1351,13 +1351,13 @@ w.t=setTimeout(step,d)}
 w.t=setTimeout(step,60)}
 /* ===== 엔딩 마무리: 화면 암전 → '엔딩이름 • 끝' → 엔딩 크레딧 → 버튼 ===== */
 var CRED=[['h','엔딩 크레딧'],
-['s','제작'],['r','총괄','개식'],['r','게임 기획','개식'],['r','시나리오','개식'],['r','아트','개식'],['r','프로그래밍 지원','Claude (Anthropic)'],
+['s','제작'],['r','총괄','독식'],['r','게임 기획','독식'],['r','시나리오','독식'],['r','아트','독식'],['r','프로그래밍 지원','Claude (Anthropic)'],
 ['s','음악 및 음향'],['r','오리지널 음악 제작','Claude (AI 활용)'],['r','배경음악','지새는달'],['r','작곡','진승지'],['r','출처','한국저작권위원회 공유마당'],['a','https://gongu.copyright.or.kr/gongu/wrt/wrt/view.do?wrtSn=13262608&menuNo=200020'],
 ['s','플레이 테스트'],['n','춘애'],['n','복합'],
 ['s','특별 감사'],['n','춘애'],['n','복합'],['n','칼'],['n','주승아'],
 ['s','응원해주신 분들'],['n','똥까잡숨이'],['n','반타작'],['n','따따'],['n','히사'],['n','g'],['n','하짱'],['n','재밌'],['n','꽃순'],['n','병기'],
-['l','플레이해 주셔서 감사합니다']];
-function credHtml(){var h='';CRED.forEach(function(c){var t=c[0];if(t=='h')h+='<div class="vch">'+c[1]+'</div>';else if(t=='s')h+='<div class="vcsec">'+c[1]+'</div>';else if(t=='r')h+='<div class="vcrow"><span>'+c[1]+'</span><b>'+c[2]+'</b></div>';else if(t=='a')h+='<div class="vcrow"><a href="'+c[1]+'" target="_blank" rel="noopener">'+c[1]+'</a></div>';else if(t=='n')h+='<div class="vcn">'+c[1]+'</div>';else if(t=='l')h+='<div class="vcl">'+c[1]+'</div>'});return h}
+['l','플레이해 주셔서 감사합니다','Thank you for playing']];
+function credHtml(){var h='';CRED.forEach(function(c){var t=c[0];if(t=='h')h+='<div class="vch">'+c[1]+'</div>';else if(t=='s')h+='<div class="vcsec">'+c[1]+'</div>';else if(t=='r')h+='<div class="vcrow"><span>'+c[1]+'</span><b>'+c[2]+'</b></div>';else if(t=='a')h+='<div class="vcrow"><a href="'+c[1]+'" target="_blank" rel="noopener">'+c[1]+'</a></div>';else if(t=='n')h+='<div class="vcn">'+c[1]+'</div>';else if(t=='l')h+='<div class="vcl">'+c[1]+(c[2]?'<small>'+c[2]+'</small>':'')+'</div>'});return h}
 function vnEnd(mode){var v=document.querySelector('.vn'),b=document.getElementById('vnB'),t=document.getElementById('vnT');if(!v||!b||VN.ed)return;var me=VN,tm=[],fin=0,cr=null,d0;VN.ed=1;
 function alive(){return VN===me&&v.isConnected}
 function later(f,ms){tm.push(setTimeout(function(){if(alive())f()},ms))}
