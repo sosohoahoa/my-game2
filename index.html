@@ -997,7 +997,7 @@ if(k<T){R.data=Math.min(XCAP,R.data+x.g*k*m.d);t='약함';R.mood='neutral'}else 
 R.logs.push('투여 '+(R.rd+1)+': 용량 '+k+' → 반응 '+t);R.rd++;R.hint=t=='과반응'?'✘ 과반응. 몸이 크게 떨린다.':'반응 '+t;
 if(S.hp<=0||S.mind<=0){sv();return ending(pk('dead'))}R.rd>=3?fin():play()}
 function fin(){if(R.col)gin(-1);S.zm=Math.max(0,S.zm-(R.col?11:6)-(Math.min(S.hp,S.mind)<30?3:0)-(S.ov>=60?2:0));var g=Math.round(R.data),x=R.x;S.pr[x.id]=Math.min(100,S.pr[x.id]+g);var c=0;
-var q=R.col?'“…여기까지가 자네 계획이었나? 기록은 남겼겠지.”':g>=XCAP*.8?'“꽤 많이 가져갔군, 제냐. 만족하나?”':'“그뿐인가. 자네는 늘 겁이 많았지.”';S.say=q;MF=R.col?1:0;R=null;sv();if(S.f.sz&&Math.min(S.hp,S.mind)<=15)return ending('seizure');if(lim())return;
+var q=R.col?'“…여기까지가 자네 계획이었나? 기록은 남겼겠지.”':g>=XCAP*.8?'“꽤 많이 가져갔군, 제냐. 만족하나?”':'“그뿐인가. 자네는 늘 겁이 많았지.”';S.say=q;MF=R.col?1:0;R=null;sv();if(S.f.sz&&Math.min(S.hp,S.mind)<=20)return ending('seizure');if(lim())return;
 if(tot()>=100)return ending(pk('done'));
 $('<div class="card"><h2>실험 종료</h2><p class="res">기록 +'+g+'%</p>'+img()+'<div class="nina"><b>N-07</b>'+sayM(q,MF)+'</div>'+bar('체력',S.hp)+bar('정신',S.mind)+'</div>'+(S.ap?'<button class="btn" onclick="expPage()">다음 실험</button>':'')+'<button class="btn ghost" onclick="lab()">수용실로</button>')}
 /* 엔딩은 '대가'만 남기고 모두 삭제. 새 엔딩은 아래에 키:[제목, 표정, 본문] 형식으로 추가한다. */
