@@ -269,7 +269,6 @@ svg{-webkit-tap-highlight-color:transparent;outline:none}
 
 /* 실험 진행 화면: 한 화면에 니나 + 버튼이 모두 보이도록 (스크롤 없음) */
 body.xplay #zfix{display:none!important}
-body.xplay #dvb{bottom:auto;top:calc(50% - 17px);right:3px;width:34px;height:34px;font-size:16px;opacity:.4}
 .card.pl{display:flex;flex-direction:column;gap:6px;padding:8px 10px 10px;height:calc(100vh - 28px);height:calc(100dvh - 28px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:460px}
 .plh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none}
 .plh .muted{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -2513,52 +2512,4 @@ if(below>=h)b.style.top=(r.b+14)+'px';else if(above>=h)b.style.top=(r.t-14-h)+'p
 function htKey(e){if(!HT)return;var k=e.key;if(k=='Tab')return;e.preventDefault();e.stopPropagation();if(k=='Escape')htEnd();else if(k=='ArrowLeft')htGo(HT.i-1);else if(k=='ArrowRight')htGo(HT.i+1);else if(k=='Enter'||k==' '){var a=document.activeElement;if(a&&HT.o.contains(a))a.click()}}
 function htEnd(){if(!HT)return;HT.o.remove();HT=null;window.removeEventListener('resize',htPos);document.removeEventListener('keydown',htKey,true);HTM=1;try{localStorage.setItem(HTK,'1')}catch(e){}window.scrollTo(0,0)}
 
-/* ====== [DEV] MASTER KEY START — 개발 완료 후 이 블록(START~END) 전체를 삭제하세요 ====== */
-(function(){
-var st=document.createElement('style');
-st.textContent='#dvb{position:fixed;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:9999;width:42px;height:42px;border-radius:50%;border:2px solid #2b2723;background:#b39f78;font-size:20px;box-shadow:0 3px 0 #000;cursor:pointer;opacity:.85}#dvp{display:none;position:fixed;left:8px;right:8px;bottom:62px;max-height:72vh;overflow:auto;z-index:9999;background:#d8d0c2;color:#2b2723;border:2px solid #2b2723;border-radius:6px;box-shadow:4px 4px 0 #000;padding:10px;font-size:13px}#dvp h4{margin:8px 0 4px;font-size:13px}#dvp .g{display:grid;grid-template-columns:1fr 1fr;gap:6px}#dvp button{font:inherit;font-size:12px;padding:7px 4px;background:#6b4440;color:#efe6d2;border:0;border-radius:4px;cursor:pointer}#dvp .i{margin:0 0 6px;font-size:12px}';
-document.head.appendChild(st);
-var b=document.createElement('button');b.id='dvb';b.textContent='🔑';b.setAttribute('aria-label','마스터키');
-var p=document.createElement('div');p.id='dvp';
-document.body.appendChild(b);document.body.appendChild(p);
-function clamp(v,a,c){return Math.max(a,Math.min(c,v))}
-var A=[
-['제냐 죄책감 0 · 금단 0 · 과로 0',function(){S.zm=100;S.sm=0;S.ov=0}],['과로 70',function(){S.ov=70}],['연구비 +100',function(){S.coin+=100}],['소지품 전부 +3',function(){SPI.forEach(function(t){S.inv[t.id]=Math.min(INVMAX,(S.inv[t.id]||0)+3)})}],['흡연 60 · 죄책감 80',function(){S.zm=20;S.sm=60}],
-['체력·정신 100',function(){S.hp=100;S.mind=100}],
-['행동 최대 · 연구비 +50',function(){S.ap=AP;S.coin+=50}],
-['모든 실험 100% 처리',function(){for(var k in S.pr)S.pr[k]=100}],
-['신뢰 +1',function(){gn('tr',1)}],
-['비밀 +1',function(){gn('sec',1)}],
-['친밀감 +1',function(){gin(1)}],['친밀감 4로',function(){S.f.it=4}],['친밀감 0으로',function(){S.f.it=0}],
-['신뢰·비밀 4로',function(){S.f.tr=4;S.f.sec=4}],
-['신뢰·비밀 0으로',function(){S.f.tr=0;S.f.sec=0}],
-['죄책감 90',function(){S.zm=10}],['과로 90',function(){S.ov=90}],['금단 90',function(){S.sm=90}],['탈출 계획 3단계',function(){S.f.pl=3}],['발작 플래그',function(){S.f.sz=1}],['상담 초기화',function(){S.f.cd=0;S.f.ct={};S.f.cl={}}],
-['일차 -1',function(){S.day=clamp(S.day-1,1,MAXD)}],
-['일차 +1',function(){S.day=clamp(S.day+1,1,MAXD)}],
-['엔딩·단서 전부 해금',function(){for(var k in EN)CX.e[k]=1;for(var d in D)CX.d[d]=1}],['상담 기록 전부 해금',function(){vhAll()}],['상담 기록 잠금',function(){CX.h={}}],['엔딩 기록 잠금',function(){CX.e={}}]];
-window.devCs=function(i,path){var e=CT[i];if(!e)return;path=path||[];var w=vhWalk(e,path);if(!w)return;var ttl=csT(e.id,'[DEV] 상담 미리보기'),bk=path.length?'<button class="btn" onclick="devCs('+i+','+JSON.stringify(path.slice(0,-1))+')">다른 선택지 보기</button>':'';
-if(w.end){vnStart('counsel',[ttl,mood(),w.r],1,bk+'<button class="btn ghost" onclick="lab()">수용실로</button>');return}
-var h='';w.node.c.forEach(function(c,j){var ok=!c[2]||c[2]();h+='<button class="btn ghost" onclick="devCs('+i+','+JSON.stringify(path.concat(j))+')">'+c[0]+(ok?'':' <span style="font-size:13px;opacity:.7">· 조건 미충족</span>')+'</button>'});
-vnStart('counsel',[ttl,mood(),w.node.x],1,h+bk.replace('btn"','btn ghost"')+'<button class="btn" onclick="lab()">수용실로</button>')};
-var r9Back='lab';
-window.devR9=function(){if(!document.querySelector('.vn'))r9Back=document.querySelector('.ttl')?'goTitle':'lab';
-EPOV=R9SC.map(function(q){return Object.assign({n:''},q)});
-vnStart('counsel',['[DEV] 약물 목록 장면','neutral',''],0,'<button class="btn ghost" onclick="devR9()">처음부터 다시 보기</button><button class="btn" onclick="'+r9Back+'()">'+(r9Back=='lab'?'수용실로':'타이틀로')+'</button>');
-if(VN.p[VN.p.length-1].ttl)VN.p.pop();VN.r9=1;vnShow()};
-function render(){var h='<p class="i">'+S.day+'/'+MAXD+'일 · 체력 '+S.hp+' · 정신 '+S.mind+' · 진행도 '+tot()+'% · 신뢰 '+(S.f.tr||0)+' · 비밀 '+(S.f.sec||0)+' · 친밀감 '+(S.f.it||0)+'</p><div class="g">';
-A.forEach(function(a,i){h+='<button data-a="'+i+'">'+a[0]+'</button>'});
-h+='<button data-go="lab">수용실로 이동</button><button data-go="done">완료 엔딩 즉시</button></div><h4>엔딩 바로 보기</h4><div class="g">';
-for(var k in EN)h+='<button data-e="'+k+'">'+EN[k][0].replace('엔딩 · ','')+'</button>';
-h+='</div><h4>장면 바로 보기 (결과는 저장되지 않음)</h4><div class="g"><button data-r9="1">약물 목록 (약의 정체)</button>';
-h+='</div><h4>상담 바로 보기 (결과는 저장되지 않음)</h4><div class="g">';CT.forEach(function(e,i){var t=typeof e.x=='string'?e.x.replace(/[“”]/g,'').slice(0,9)+'…':e.id;h+='<button data-c="'+i+'">'+csNo(e.id)+' '+t+'</button>'});p.innerHTML=h+'</div>'}
-b.onclick=function(){p.style.display=p.style.display=='block'?'none':'block';render()};
-p.onclick=function(ev){var t=ev.target,x;if(t.tagName!='BUTTON')return;
-if((x=t.getAttribute('data-a'))!=null){A[x][1]();sv();cs();render()}
-else if((x=t.getAttribute('data-e'))!=null){p.style.display='none';R=null;ending(x)}
-else if(t.getAttribute('data-r9')){p.style.display='none';R=null;devR9()}
-else if((x=t.getAttribute('data-c'))!=null){p.style.display='none';R=null;devCs(+x)}
-else if(t.getAttribute('data-go')=='lab'){p.style.display='none';R=null;lab()}
-else if(t.getAttribute('data-go')=='done'){p.style.display='none';R=null;ending(pk('done'))}}
-})();
-/* ====== [DEV] MASTER KEY END ====== */
 </script></body></html>
